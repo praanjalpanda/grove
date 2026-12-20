@@ -1,0 +1,12 @@
+{
+  "appId": "com.prithvi.grove",
+  "appName": "Grove",
+  "webDir": "www",
+  "server": {
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

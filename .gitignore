@@ -1,0 +1,10 @@
+server/.secret_key
+mobile/android/grove-release.jks
+mobile/android/keystore.properties
+server/db.sqlite3
+__pycache__/
+node_modules/
+mobile/www/
+graphify-out/
+*.apk
+/grove-*.png

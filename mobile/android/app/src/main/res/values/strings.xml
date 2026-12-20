@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grove</string>
+    <string name="title_activity_main">Grove</string>
+    <string name="package_name">com.prithvi.grove</string>
+    <string name="custom_url_scheme">com.prithvi.grove</string>
+    <string name="block_service_desc">Lets Grove send you back to your timer when you open an app you chose to block during a focus session. Grove only looks at which app is open, never what is on screen.</string>
+</resources>

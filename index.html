@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grove</title>
+<meta name="description" content="Focus timer, study tracker and a world that grows with your focused time.">
+<meta name="theme-color" content="#17897c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main"></nav>
+<main>
+  <section id="v-home" class="view on" aria-labelledby="h-home">
+    <header class="home-top"><p class="eyebrow" id="greet"></p><button class="icon-btn" id="openFocusSettings" aria-label="Focus settings"></button></header>
+    <h1 id="h-home" class="sr-only">Home</h1>
+    <div class="home-stats" id="homeStats"></div>
+    <div id="schedBanner" class="banner" hidden></div>
+    <div class="home-stage">
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Session length in minutes" aria-valuemin="5" aria-valuemax="180">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="dial-face" cx="120" cy="120" r="108"/>
+          <g id="dialTicks"></g>
+          <circle class="dial-track" cx="120" cy="120" r="92"/>
+          <circle class="dial-arc" id="dialArc" cx="120" cy="120" r="92"/>
+          <circle class="dial-knob" id="dialKnob" r="13" cx="120" cy="28"/>
+        </svg>
+        <canvas id="homeTree" aria-hidden="true"></canvas>
+      </div>
+      <p class="dial-time"><span id="dialMin"></span> <span id="dialUnit" class="muted"></span></p>
+      <button class="btn primary start-btn" type="button" id="quickStart">Start</button>
+      <div class="setup" id="setupRow"></div>
+    </div>
+  </section>
+
+  <section id="v-world" class="view" aria-label="Your world">
+    <div class="world-wrap">
+      <canvas id="worldCanvas" aria-label="3D view of your grove. Drag to look around, scroll or pinch to zoom, right-drag or two fingers to move, tap a tree for its story."></canvas>
+      <div class="world-hud"><p class="eyebrow" id="wWhen"></p><p class="display-sm" id="wLine"></p><p class="small" id="wNext"></p></div>
+      <div class="world-btns"><button class="icon-btn" id="wIsle" aria-label="The Hollow Isle, a story you can restore with your hours"></button><button class="icon-btn" id="wReport" aria-label="Daily and weekly report"></button><button class="icon-btn" id="wTurn" aria-label="Turn the world sideways"></button><button class="icon-btn" id="wShot" aria-label="Save or share a picture of your world"></button></div>
+      <p class="free-hint" id="freeHint" hidden>Drag to look around. Pinch to zoom. Two fingers to move between islands.</p>
+      <aside class="inspect" id="inspect" hidden aria-live="polite"></aside>
+      <p class="world-loading" id="wLoading">Loading your world…</p>
+      <div class="photo-bar" id="photoBar" hidden>
+        <label class="photo-time">Time <span id="pTimeTxt">now</span><input type="range" id="pTime" min="0" max="24" step=".25" aria-label="Time of day"></label>
+        <div class="row tight"><select id="pSky" aria-label="Sky"></select><button class="btn sm" id="pCine" aria-pressed="false">Cinematic</button><button class="btn sm" id="pHide">Hide controls</button></div>
+        <div class="row tight"><button class="btn sm primary" id="pSnap">Take picture</button><button class="btn sm" id="pNow">Back to now</button><button class="btn sm" id="pClose">Done</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-insights" class="view" aria-labelledby="h-ins"></section>
+  <section id="v-plan" class="view" aria-labelledby="h-plan"></section>
+  <section id="v-journey" class="view" aria-labelledby="h-jour"></section>
+</main>
+
+<div id="session" class="session" hidden>
+  <p class="eyebrow" id="sLabel"></p>
+  <div class="s-stage" id="sStage">
+    <canvas id="sTree"></canvas>
+    <svg class="s-ring" viewBox="0 0 100 100" aria-hidden="true"><g id="sGrowth" class="growth"></g><circle cx="50" cy="50" r="44" class="ring-bg"/><circle id="sRing" cx="50" cy="50" r="44" class="ring-fg"/></svg>
+  </div>
+  <div class="breath" id="breath" hidden><div class="orb" id="orb"></div><p class="eyebrow" id="breathName"></p><p id="breathTxt" aria-live="polite"></p></div>
+  <div class="clock" id="sClock" role="timer" aria-live="off"></div>
+  <p class="muted" id="sMeta"></p>
+  <figure class="quote" id="sQuote" hidden><blockquote></blockquote><figcaption></figcaption></figure>
+  <div id="sResult" hidden></div>
+  <div class="actions" id="sActions"></div>
+</div>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <header class="sheet-top"><button class="icon-btn" id="sheetBack" aria-label="Back"></button><h2 id="sheetTitle"></h2></header>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<dialog id="dlg"></dialog>
+<audio id="music" loop hidden></audio>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
